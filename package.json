@@ -7,10 +7,10 @@
     "build": "bun scripts/build.js",
     "format": "bun fmt",
     "lint": "bun lint",
-    "fix": "bun fmt && bun lint --fix",
+    "fix": "bun lint --fix && bun fmt",
     "prepare": "bun scripts/install-hooks.js",
-    "util:sync": "node utils/sync-manifest.js",
-    "util:symlink": "node utils/symlink.js"
+    "util:sync": "bun utils/sync-manifest.js && bun fmt public/module.json",
+    "util:symlink": "bun utils/symlink.js"
   },
   "packageManager": "bun@1.5.0",
   "imports": {

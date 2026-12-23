@@ -13,3 +13,9 @@ await Bun.build({
   minify: true,
   naming: "esm/[name].[ext]",
 });
+
+const files = {};
+for await (const file of new Bun.Glob(`${outdir}/**`).scan({ dot: true })) {
+  files[file.replaceAll("\\", "/")] = Bun.file(file);
+}
+await Bun.write(`${outdir}.zip`, new Bun.Archive(files, { format: "zip" }));

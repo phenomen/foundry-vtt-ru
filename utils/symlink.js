@@ -1,5 +1,6 @@
 /**
 Create a symlink from the build directory to the Foundry data directory.
+Run `bun run build` first and after every change: `public` has no compiled JavaScript.
 
 Required Environment Variables:
 - PACKAGE_TYPE: type of the package to symlink (module/system)
@@ -44,12 +45,14 @@ async function main() {
 
   const packageDir = `${packageType}s`;
   const foundryPath = join(foundryDataDir, packageDir, moduleId);
-  const devPath = resolve("./public");
+  const devPath = resolve(moduleId);
 
   try {
     await access(devPath, constants.F_OK);
   } catch (error) {
-    console.error(`Error: The source directory does not exist: ${devPath}`);
+    console.error(
+      `Error: The build directory does not exist, run "bun run build" first: ${devPath}`,
+    );
     console.error(error);
     process.exit(1);
   }

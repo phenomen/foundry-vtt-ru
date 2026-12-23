@@ -32,6 +32,12 @@ function toPublicPath(file) {
   return file.replace(/\\/g, "/").replace("public/", "");
 }
 
+// Glob order differs between systems, sorting keeps the manifest stable.
+async function list(pattern) {
+  const files = await Array.fromAsync(glob(pattern));
+  return files.toSorted((a, b) => a.localeCompare(b, "en"));
+}
+
 async function main() {
   const manifestPath = "./public/module.json";
   const manifestData = JSON.parse(await readFile(manifestPath, "utf8"));
@@ -40,7 +46,7 @@ async function main() {
   const modules = [];
   const styles = [];
 
-  for await (const file of glob(patterns.systems)) {
+  for (const file of await list(patterns.systems)) {
     systems.push({
       lang: "ru",
       path: toPublicPath(file),
@@ -48,7 +54,7 @@ async function main() {
     });
   }
 
-  for await (const file of glob(patterns.modules)) {
+  for (const file of await list(patterns.modules)) {
     modules.push({
       module: path.basename(file, ".json"),
       path: toPublicPath(file),
@@ -56,7 +62,7 @@ async function main() {
     });
   }
 
-  for await (const file of glob(patterns.styles)) {
+  for (const file of await list(patterns.styles)) {
     const name = path.basename(file, ".css");
     if (name !== "_fonts" && name !== "_main") {
       styles.push(name);
