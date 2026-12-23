@@ -95,6 +95,37 @@ function embeddedActionTranslation(source, action, runtime) {
   return { key, text: texts.find((text) => text.effects) ?? texts[0] };
 }
 
+/**
+ * Babele rolls a document back by translating it with its saved English payload. That payload is
+ * keyed by English names, which the translated text no longer contains, so pair them by order.
+ */
+function isRollback(source, translation) {
+  const original = source?.flags?.babele?.originalPayload?.actions;
+  return Boolean(original) && JSON.stringify(original) === JSON.stringify(translation);
+}
+
+function pairByOrder(names, translation) {
+  const current = [...new Set(names)];
+  const keys = Object.keys(translation);
+  return current.length === keys.length
+    ? new Map(current.map((name, index) => [name, keys[index]]))
+    : new Map();
+}
+
+function restoreEffectNames(action, translation) {
+  if (!Array.isArray(action.effects) || !translation) {
+    return action;
+  }
+  const names = action.effects.map((effect) => effect.name).filter(Boolean);
+  const originals = pairByOrder(names, translation);
+  return {
+    ...action,
+    effects: action.effects.map((effect) =>
+      originals.has(effect.name) ? { ...effect, name: originals.get(effect.name) } : effect,
+    ),
+  };
+}
+
 function effectKey(effect, translation) {
   if (Object.hasOwn(translation, effect.name)) {
     return effect.name;
@@ -121,6 +152,27 @@ function extractEffectNames(action, translation = {}) {
     .filter((effect) => typeof effect.name === "string" && effect.name.length)
     .map((effect) => [effectKey(effect, translation), effect.name]);
   return entries.length ? Object.fromEntries(entries) : undefined;
+}
+
+function translateAction(action, translated, translateEffects) {
+  const result = translateEffects({ ...action, ...actionText(translated) }, translated.effects);
+  if (action.regionBehavior && typeof translated.regionName === "string") {
+    result.regionBehavior = { ...action.regionBehavior, name: translated.regionName };
+  }
+  const regionAction = action.regionBehavior?.system?.action;
+  if (regionAction && translated.regionAction) {
+    result.regionBehavior = {
+      ...(result.regionBehavior ?? action.regionBehavior),
+      system: {
+        ...action.regionBehavior.system,
+        action: translateEffects(
+          { ...regionAction, ...actionText(translated.regionAction) },
+          translated.regionAction.effects,
+        ),
+      },
+    };
+  }
+  return result;
 }
 
 // Embedded extraction may have no inline dictionary. Reuse the owning
@@ -202,37 +254,17 @@ export function registerBabeleConverters(babele) {
     // Actions are plain system data, so no extra fields are added to them.
     // English keys are resolved even after translation.
     crucibleActions: {
-      translate({ value, translation }) {
+      translate({ value, translation, source }) {
         if (!Array.isArray(value) || !translation) {
           return value;
         }
+        const rollback = isRollback(source, translation);
+        const originals = rollback ? pairByOrder(value.map(originalName), translation) : new Map();
+        const translateEffects = rollback ? restoreEffectNames : translateEffectNames;
         return value.map((action) => {
-          const key = actionKey(action, translation);
+          const key = originals.get(originalName(action)) ?? actionKey(action, translation);
           const translated = translation[key];
-          if (!translated) {
-            return action;
-          }
-          const result = translateEffectNames(
-            { ...action, ...actionText(translated) },
-            translated.effects,
-          );
-          if (action.regionBehavior && typeof translated.regionName === "string") {
-            result.regionBehavior = { ...action.regionBehavior, name: translated.regionName };
-          }
-          const regionAction = action.regionBehavior?.system?.action;
-          if (regionAction && translated.regionAction) {
-            result.regionBehavior = {
-              ...(result.regionBehavior ?? action.regionBehavior),
-              system: {
-                ...action.regionBehavior.system,
-                action: translateEffectNames(
-                  { ...regionAction, ...actionText(translated.regionAction) },
-                  translated.regionAction.effects,
-                ),
-              },
-            };
-          }
-          return result;
+          return translated ? translateAction(action, translated, translateEffects) : action;
         });
       },
       extract({ value, source, contextCompendium, runtime }) {

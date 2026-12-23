@@ -259,11 +259,3 @@ export function createTranslateItemListConverter({ sort = false } = {}) {
     },
   };
 }
-
-export function translateValue(value, translations) {
-  const translated = translations[value.trim()];
-  if (typeof translated !== "string" || translated === "") {
-    return value;
-  }
-  return translated;
-}
