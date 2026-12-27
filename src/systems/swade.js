@@ -51,6 +51,7 @@ const RANGES = {
   "Self": "на себя",
   "Sm": "СМК",
   "Sm x 2": "СМК×2",
+  "Sm x2": "СМК×2",
   "Small Blast Template": "малый шаблон",
   "Smarts x5 (Sound); Smarts (Silence)": "СМК×5 (звук); СМК (тишина)",
   "Touch": "касание",
@@ -59,7 +60,7 @@ const RANGES = {
 const DURATIONS = {
   "10 minutes": "10 минут",
   "30 Minutes": "30 минут",
-  "5": "5 минут",
+  "5": "5 раундов",
   "5 (boost); Instant (lower)": "5 (усилить); мгновенное (ослабить)",
   "5 (detect), one hour (conceal)": "5 (обнаружение); 1 час (скрытие)",
   "5 minutes": "5 минут",
@@ -71,6 +72,8 @@ const DURATIONS = {
   "One Round": "1 раунд",
   "One day": "1 день",
   "One hour": "1 час",
+  "One Hour": "1 час",
+  "Sm": "СМК",
   "Special": "особое",
   "Until the end of the victim's next turn": "до конца следующего хода цели",
 };

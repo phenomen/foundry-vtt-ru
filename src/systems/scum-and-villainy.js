@@ -2,18 +2,11 @@ import {
   registerCompendiumTranslations,
   resolveTranslatedItemName,
   translateItemListConverter,
-  translateValue,
 } from "#helpers";
 
-const CLASSES = {
-  Mechanic: "Механик",
-  Muscle: "Здоровяк",
-  Mystic: "Мистик",
-  Pilot: "Пилот",
-  Scoundrel: "Пройдоха",
-  Speaker: "Переговорщик",
-  Stitch: "Умник",
-};
+// Effects with these keys set the class of a character or ship.
+// Sheets match it against `system.class` of items, so both must resolve to the same name.
+const CLASS_KEYS = new Set(["system.character_class", "system.ship_class"]);
 
 export function registerBabeleTranslations(babele) {
   registerCompendiumTranslations(babele, "scum-and-villainy");
@@ -37,7 +30,7 @@ export function registerBabeleConverters(babele) {
 
     translateEffects: {
       translate(context) {
-        const { value: effects } = context;
+        const { value: effects, runtime } = context;
         if (!effects?.length) {
           return effects;
         }
@@ -50,8 +43,8 @@ export function registerBabeleConverters(babele) {
           }
 
           for (const change of changes) {
-            if (change.key === "system.character_class" && typeof change.value === "string") {
-              change.value = translateValue(change.value, CLASSES);
+            if (CLASS_KEYS.has(change.key) && typeof change.value === "string") {
+              change.value = resolveTranslatedItemName(change.value, { runtime });
             }
           }
 

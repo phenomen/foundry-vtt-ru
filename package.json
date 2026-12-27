@@ -1,19 +1,26 @@
 {
   "name": "@phenomen/foundry-vtt-ru",
   "version": "14",
-  "private": "true",
+  "private": true,
   "type": "module",
   "scripts": {
     "build": "bun scripts/build.js",
     "format": "bun fmt",
     "lint": "bun lint",
-    "fix": "bun fmt && bun lint --fix",
+    "fix": "bun lint --fix && bun fmt",
     "prepare": "bun scripts/install-hooks.js",
-    "util:sync": "node utils/sync-manifest.js",
-    "util:symlink": "node utils/symlink.js"
+    "util:sync": "bun utils/sync-manifest.js && bun fmt public/module.json",
+    "util:symlink": "bun utils/symlink.js"
   },
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.5.0",
   "imports": {
     "#helpers": "./src/helpers.js"
+  },
+  "module": "src/index.js",
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
   }
 }

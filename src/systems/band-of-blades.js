@@ -1,26 +1,7 @@
-import { lookupField, registerCompendiumTranslations } from "#helpers";
+import { registerCompendiumTranslations } from "#helpers";
 
-const CLASSES = {
-  Bartan: "Бартан",
-  General: "Общий",
-  Heavy: "Гоплит",
-  Medic: "Врач",
-  Officer: "Офицер",
-  Orite: "Орите",
-  Panyar: "Паньяр",
-  Rookie: "Новобранец",
-  Scout: "Разведчик",
-  Sniper: "Снайпер",
-  Soldier: "Солдат",
-  Zemyati: "Земьяти",
-};
-
+// Do not translate `system.class`. The sheets compare it with English literals such as "General".
+// The class pack that sets it on actors is not translated either.
 export function registerBabeleTranslations(babele) {
   registerCompendiumTranslations(babele, "band-of-blades");
-}
-
-export function registerBabeleConverters(babele) {
-  babele.registerMapping({
-    Item: { class: lookupField("system.class", CLASSES) },
-  });
 }
