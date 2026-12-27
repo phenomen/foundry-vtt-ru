@@ -525,6 +525,195 @@
       "taxonomyName": "Зверь моря",
       "taxonomyDescription": "<p>Звери-спутники, обитающие в глубинах. Их слепое зрение позволяет указывать хозяевам положение врагов, пытающихся скрыться; горе тому, кто окажется в их хватке.</p>",
       "tokenName": "Спутник моря"
+    },
+    "Animated Blade": {
+      "name": "Оживший клинок",
+      "items": {
+        "Bastard Sword": {
+          "name": "Полуторный меч",
+          "descriptionPublic": "<p>Полуторный меч, также известный как меч-бастард, — универсальное оружие с прямым обоюдоострым клинком длиной около 40 дюймов. Он сочетает манёвренность при одноручном хвате с мощью двуручных ударов.</p>"
+        },
+        "Blindsight": {
+          "name": "Слепозрение"
+        },
+        "Bloodless": {
+          "name": "Бескровный"
+        },
+        "False Appearance": {
+          "name": "Ложный облик"
+        },
+        "Heavy Strike": {
+          "name": "Тяжёлый удар",
+          "description": "<p>Вы умеете наносить тяжёлым оружием сокрушительные удары, вкладывая всю силу в каждый замах.</p>",
+          "actions": {
+            "Heavy Strike": {
+              "name": "Тяжёлый удар",
+              "description": "<p>Вы наносите мощный <strong>Удар</strong> оружием в основной руке. Атака выполняется медленнее, но получает свойство @Rule[action.empowered] и наносит дополнительный урон.</p>"
+            }
+          }
+        },
+        "Leg Sweep": {
+          "name": "Подсечка",
+          "description": "<p>Вы используете оружие, масштабируемое от <strong>@Rule[ability.strength]{Силы}</strong>, чтобы вывести противника из равновесия, нанося низкий удар и сбивая его с ног.</p>",
+          "actions": {
+            "Leg Sweep": {
+              "name": "Подсечка",
+              "description": "<p>Вы совершаете атаку <strong>Ударом</strong> своим основным оружием. Эта техника <strong>@Rule[action.difficult]{Трудная}</strong> в исполнении и наносит уменьшенный урон, но при успехе цель становится <strong>@Rule[condition.prone]{Сбита с ног}</strong>.</p>",
+              "effects": {
+                "Leg Sweep": "Подсечка"
+              }
+            }
+          }
+        },
+        "Living Weapon": {
+          "name": "Живое оружие"
+        },
+        "Opportunist": {
+          "name": "Оппортунист",
+          "description": "<p>Вы используете любую возможность наказать врага, повернувшегося к вам спиной. Вы можете совершить @Action[default reactiveStrike], даже находясь в состоянии @Rule[movement.fullyEngaged].</p>"
+        },
+        "Subtle Extrication": {
+          "name": "Тонкое освобождение",
+          "description": "<p>Вы умеете отходить от противника, не подставляясь под самые опасные ответные атаки. Любой @Action[default reactiveStrike] против вас получает @Rule[dice.bane]{+1 Помеху}.</p>"
+        },
+        "Weak Points": {
+          "name": "Слабые места",
+          "description": "<p>Вы замечаете моменты, когда можно ударить врага по уязвимому месту. Атакуя цель в состоянии @Condition[unaware], @Condition[flanked] или @Condition[exposed] оружием, которое масштабируется от <strong>@Rule[ability.dexterity]{Ловкости}</strong>, вы получаете +2 к урону любого Удара.</p>"
+        }
+      },
+      "tokenName": "Оживший клинок",
+      "archetypeName": "Оживший клинок",
+      "archetypeDescription": "<p>Оружие, оживлённое <strong>Руной Кинезиса</strong>. Наносит противникам урон типа @Rule[damageType.slashing].</p>",
+      "taxonomyName": "Кинетическое оживление",
+      "taxonomyDescription": "<p>Воплощение метамагического понятия Кинезиса.</p>"
+    },
+    "Animated Bludgeon": {
+      "name": "Ожившая дубина",
+      "items": {
+        "Blindsight": {
+          "name": "Слепозрение"
+        },
+        "Bloodless": {
+          "name": "Бескровный"
+        },
+        "Bull Rush": {
+          "name": "Натиск",
+          "description": "<p>Вы можете использовать свою физическую мощь, чтобы протиснуться сквозь противников, преграждающих ваш путь.</p>",
+          "actions": {
+            "Bull Rush": {
+              "name": "Натиск",
+              "description": "<p>Вы с силой устремляетесь вперёд на расстояние до своего @Rule[movement.stride], проходя через пространство одного другого существа на пути. Союзник свободно пропускает вас.</p><p>Враг препятствует проходу: совершите атаку @Rule[action.skill] навыком @Rule[skill.athletics] против его защиты @Rule[defense.fortitude]. При @Rule[dice.success] вы прорываетесь через его пространство, накладывая @Condition[prone], и он не может совершать против вас @Action[default reactiveStrike]. При @Rule[dice.failure] путь блокируется, и вы остаётесь на текущем месте.</p>",
+              "effects": {
+                "Bull Rush": "Натиск"
+              }
+            }
+          }
+        },
+        "Disarming Strike": {
+          "name": "Обезоруживающий удар",
+          "description": "<p>Боевой приём, предназначенный для обезоруживания противника: он заставляет его уронить предмет из основной руки.</p>",
+          "actions": {
+            "Disarming Strike": {
+              "name": "Обезоруживающий удар",
+              "description": "<p>Вы совершаете <strong>Удар</strong> против защиты <strong>@Rule[defense.reflex]{Рефлекс}</strong> одной цели. Эта техника <strong>@Rule[action.difficult]{Трудная}</strong> в исполнении и наносит @Rule[action.weakened]{Ослабленный} урон. При успехе оружие в основной руке цели <strong>выбивается</strong>.</p>"
+            }
+          }
+        },
+        "False Appearance": {
+          "name": "Ложный облик"
+        },
+        "Heavy Strike": {
+          "name": "Тяжёлый удар",
+          "description": "<p>Вы умеете наносить тяжёлым оружием сокрушительные удары, вкладывая всю силу в каждый замах.</p>",
+          "actions": {
+            "Heavy Strike": {
+              "name": "Тяжёлый удар",
+              "description": "<p>Вы наносите мощный <strong>Удар</strong> оружием в основной руке. Атака выполняется медленнее, но получает свойство @Rule[action.empowered] и наносит дополнительный урон.</p>"
+            }
+          }
+        },
+        "Living Weapon": {
+          "name": "Живое оружие"
+        },
+        "Opportunist": {
+          "name": "Оппортунист",
+          "description": "<p>Вы используете любую возможность наказать врага, повернувшегося к вам спиной. Вы можете совершить @Action[default reactiveStrike], даже находясь в состоянии @Rule[movement.fullyEngaged].</p>"
+        },
+        "Subtle Extrication": {
+          "name": "Тонкое освобождение",
+          "description": "<p>Вы умеете отходить от противника, не подставляясь под самые опасные ответные атаки. Любой @Action[default reactiveStrike] против вас получает @Rule[dice.bane]{+1 Помеху}.</p>"
+        },
+        "War Hammer": {
+          "name": "Боевой молот",
+          "descriptionPublic": "<p>Созданный дробить латы и раскалывать щиты, боевой молот имеет тяжёлую тупую головку на укрепленном древке и несет разрушение в руках тех, кто предпочитает силу изяществу.</p>"
+        }
+      },
+      "tokenName": "Ожившая дубина",
+      "archetypeName": "Ожившая дубина",
+      "archetypeDescription": "<p>Оружие, оживлённое <strong>Руной Кинезиса</strong>. Наносит противникам урон типа @Rule[damageType.bludgeoning].</p>",
+      "taxonomyName": "Кинетическое оживление",
+      "taxonomyDescription": "<p>Воплощение метамагического понятия Кинезиса.</p>"
+    },
+    "Animated Needle": {
+      "name": "Ожившая игла",
+      "items": {
+        "Blindsight": {
+          "name": "Слепозрение"
+        },
+        "Bloodless": {
+          "name": "Бескровный"
+        },
+        "False Appearance": {
+          "name": "Ложный облик"
+        },
+        "Hamstring": {
+          "name": "Подсечь сухожилие",
+          "description": "<p>Вы используете рубящее оружие, чтобы целиться по ногам врага и ограничить его передвижение.</p>",
+          "actions": {
+            "Hamstring": {
+              "name": "Подсечь сухожилие",
+              "description": "<p>Вы совершаете атаку <strong>Ударом</strong>: она <strong>@Rule[action.difficult]{Трудная}</strong>, но при успехе накладывает состояние <strong>@Rule[condition.slowed]{Замедлен}</strong> на <strong>3 Раунда</strong>.</p>",
+              "effects": {
+                "Hamstring": "Подсечь сухожилие"
+              }
+            }
+          }
+        },
+        "Living Weapon": {
+          "name": "Живое оружие"
+        },
+        "Lunge": {
+          "name": "Рывок",
+          "description": "<p>Вы умеете плавно обращаться с лёгким оружием, сохраняя в бою высокую подвижность и грацию.</p>",
+          "actions": {
+            "Lunge": {
+              "name": "Рывок",
+              "description": "<p>Вы стремительно подаётесь вперёд и с неожиданной быстротой наносите <strong>Удар</strong> оружием, зависящим от @Rule[ability.dexterity], по одной цели, увеличивая дальность на <strong>+2 фута</strong>.</p><p>Атака имеет свойство @Rule[action.difficult], но вы не меняете своего положения и не провоцируете @Action[default reactiveStrike].</p>"
+            }
+          }
+        },
+        "Opportunist": {
+          "name": "Оппортунист",
+          "description": "<p>Вы используете любую возможность наказать врага, повернувшегося к вам спиной. Вы можете совершить @Action[default reactiveStrike], даже находясь в состоянии @Rule[movement.fullyEngaged].</p>"
+        },
+        "Spear": {
+          "name": "Копьё",
+          "descriptionPublic": "<p>Оружие досягаемости и ритма: копье имеет длинное древко со стальным наконечником и идеально подходит для удержания линии или смертоносного удара из-за щитовой стены.</p>"
+        },
+        "Subtle Extrication": {
+          "name": "Тонкое освобождение",
+          "description": "<p>Вы умеете отходить от противника, не подставляясь под самые опасные ответные атаки. Любой @Action[default reactiveStrike] против вас получает @Rule[dice.bane]{+1 Помеху}.</p>"
+        },
+        "Weak Points": {
+          "name": "Слабые места",
+          "description": "<p>Вы замечаете моменты, когда можно ударить врага по уязвимому месту. Атакуя цель в состоянии @Condition[unaware], @Condition[flanked] или @Condition[exposed] оружием, которое масштабируется от <strong>@Rule[ability.dexterity]{Ловкости}</strong>, вы получаете +2 к урону любого Удара.</p>"
+        }
+      },
+      "tokenName": "Ожившая игла",
+      "archetypeName": "Ожившая игла",
+      "archetypeDescription": "<p>Оружие, оживлённое <strong>Руной Кинезиса</strong>. Наносит противникам урон типа @Rule[damageType.piercing].</p>",
+      "taxonomyName": "Кинетическое оживление",
+      "taxonomyDescription": "<p>Воплощение метамагического понятия Кинезиса.</p>"
     }
   }
 }
